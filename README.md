@@ -8,7 +8,7 @@
 ---
 
 ### 🙏 Respect & Disclaimer
-> **Note:** This project is created purely for **educational, fun, and creative programming demonstration purposes**. It is **not** intended to mock, target, or disrespect Hon'ble Prime Minister Narendra Modi, who is held in high esteem as our beloved Prime Minister. No political comments, offensive remarks, or disrespectful contributions are allowed in this repository.
+> **Note:** This project is created purely for **educational, fun, and creative programming demonstration purposes**. It is **not** intended to mock, target, or disrespect Hon'ble Prime Minister Narendra Modi, who is held in high esteem as our beloved Prime Minister. Lighthearted esoteric programming humor (such as *"Congress Rule Error"* or Opposition satire) is included strictly in good spirits per esoteric programming conventions.
 
 ---
 
@@ -17,6 +17,7 @@
 - **Footer:** Every script ends with `acche din aa gaye` or `viksit bharat`.
 - **No Floating Points:** Integers only — *"No mid-way, right front or left front!"*
 - **No Comments & No Imports:** Clean code per *"Swachh Bharat"* & *"Make in India"*.
+- **Esoteric Error Satire:** Syntax errors & missing footer keywords trigger lighthearted Opposition / *"Congress Rule Error"* messages.
 - **Interactive REPL:** Built-in command line REPL and Python 3.14+ compatibility.
 
 ---
