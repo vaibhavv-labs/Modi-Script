@@ -4,25 +4,58 @@ import os
 import sys
 
 from modiscript.api import ModiScript
-from modiscript.utils import ErrorHandler, FNF, usage
+from modiscript.utils import ErrorHandler, FNF, usage, VERSION, PROGRAM
 
 DEBUG = False
 
 
+def repl():
+    ms = ModiScript(debug=False)
+    print(f"==================================================")
+    print(f" ModiScript v{VERSION} Interactive REPL Shell")
+    print(f" Type '.exit' or press Ctrl+C to quit.")
+    print(f"==================================================\n")
+    while True:
+        try:
+            line = input("modi> ")
+            if line.strip().lower() in (".exit", "exit", "quit"):
+                break
+            if not line.strip():
+                continue
+            full_code = line
+            if not (line.lower().startswith("mitrooon") or line.lower().startswith("atmanirbhar")):
+                full_code = "mitrooon " + full_code
+            if not (line.lower().endswith("acche din aa gaye") or line.lower().endswith("viksit bharat")):
+                full_code = full_code + " acche din aa gaye"
+            out = ms.run_code(full_code)
+            if out:
+                print(out, end="")
+        except (KeyboardInterrupt, EOFError):
+            print("\nExiting ModiScript REPL. Acche din aa gaye!")
+            break
+        except Exception as e:
+            print("Error:", e)
+
+
 def main():
-    if len(sys.argv) < 2 or '-h' in sys.argv or '--help' in sys.argv:
+    if '-v' in sys.argv or '--version' in sys.argv:
+        print(f"{PROGRAM} v{VERSION}")
+        sys.exit(0)
+
+    if '-h' in sys.argv or '--help' in sys.argv:
         usage()
 
+    if len(sys.argv) < 2 or sys.argv[1].startswith('-'):
+        repl()
+        return
+
     filename = sys.argv[-1]
-    # filename = "modi.chai"
     if '-d' in sys.argv or '--debug' in sys.argv:
         global DEBUG
         DEBUG = True
 
-    # check existence
     if not os.path.isfile(filename):
         raise ErrorHandler(FNF, filename)
-    # execute
     ms = ModiScript(DEBUG)
     ms.execute(filename)
 
@@ -32,3 +65,4 @@ if __name__ == '__main__':
         main()
     except ErrorHandler as e:
         print(e)
+

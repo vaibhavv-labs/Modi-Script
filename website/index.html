@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModiScript 2.0 Web Playground</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --accent-saffron: #f97316;
+            --accent-green: #22c55e;
+            --accent-blue: #38bdf8;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --term-bg: #090d16;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 1.25rem 2rem;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 1.75rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #f97316, #eab308, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .main-container {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .panel-header {
+            padding: 1rem 1.25rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        select, button {
+            font-family: inherit;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        select {
+            padding: 0.4rem 0.75rem;
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            cursor: pointer;
+        }
+
+        .btn-run {
+            padding: 0.5rem 1.25rem;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-run:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+        }
+
+        .editor-textarea {
+            flex: 1;
+            width: 100%;
+            min-height: 450px;
+            background: transparent;
+            border: none;
+            padding: 1.25rem;
+            color: #f1f5f9;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+        }
+
+        .terminal {
+            flex: 1;
+            background: var(--term-bg);
+            padding: 1.25rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #38bdf8;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            min-height: 350px;
+        }
+
+        .cheat-sheet {
+            padding: 1.25rem;
+            border-top: 1px solid var(--card-border);
+            background: rgba(15, 23, 42, 0.4);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .cheat-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cheat-kw { color: var(--accent-saffron); font-weight: 600; }
+        .cheat-desc { color: var(--text-secondary); margin-top: 0.2rem; }
+
+        footer {
+            padding: 1rem 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--card-border);
+            background: rgba(15, 23, 42, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-group">
+            <span class="logo-icon">☕</span>
+            <div>
+                <h1>ModiScript 2.0 Playground</h1>
+                <span class="subtitle">An Esoteric Programming Language Engine</span>
+            </div>
+        </div>
+        <div class="controls">
+            <select id="exampleSelect" onchange="loadExample()">
+                <option value="hello">Sample: Hello World</option>
+                <option value="viksit">Sample: Viksit Bharat</option>
+                <option value="arithmetic">Sample: Arithmetic & Loops</option>
+            </select>
+            <button class="btn-run" onclick="runScript()">
+                <span>▶ Run Code</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Editor Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">📝 Code Editor (.chai)</span>
+                <span style="font-size:0.8rem; color:var(--text-secondary);">Starts with <code>mitrooon</code> or <code>atmanirbhar</code></span>
+            </div>
+            <textarea id="codeEditor" class="editor-textarea" spellcheck="false"></textarea>
+        </div>
+
+        <!-- Output Terminal Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">💻 Output Terminal</span>
+                <span id="statusIndicator" style="font-size:0.8rem; color:var(--accent-green);">Ready</span>
+            </div>
+            <div id="outputTerminal" class="terminal">> Welcome to ModiScript 2.0 Web IDE! Click 'Run Code' to execute.</div>
+            
+            <div class="cheat-sheet">
+                <div class="cheat-item">
+                    <div class="cheat-kw">bhaiyo aur behno</div>
+                    <div class="cheat-desc">Print Output</div>
+                </div>
+                <div class="cheat-item">
+                    <div class="cheat-kw">agar / nahi toh</div>
+                    <div class="cheat-desc">If / Else Condition</div>
+                </div>
+                <div class="cheat-item">
+                    <div class="cheat-kw">jab tak ... hai</div>
+                    <div class="cheat-desc">Loop construct</div>
+                </div>
+                <div class="cheat-item">
+                    <div class="cheat-kw">masterstroke</div>
+                    <div class="cheat-desc">Power (**) operator</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        ModiScript 2.0 &bull; Rebuilt & Maintained by <a href="https://github.com/vaibhavv-labs" target="_blank" style="color: var(--accent-saffron); text-decoration:none;">Vaibhav Labs</a>
+    </footer>
+
+    <script>
+        const samples = {
+            hello: `mitrooon\nagar jhoot hai toh {\n    bhaiyo aur behno "Hello World!"\n} nahi toh {\n    bhaiyo aur behno "Namaskar ModiScript!"\n}\nacche din aa gaye`,
+            viksit: `atmanirbhar\nbhaiyo aur behno "Welcome to Viksit Bharat!"\n\npower 2 masterstroke 5 hai\nbhaiyo aur behno "Power result:"\nbhaiyo aur behno power\n\nviksit bharat`,
+            arithmetic: `mitrooon\nx 10 hai\ny 20 hai\nz (x plus y) * 2 hai\nbhaiyo aur behno "Computed Result:"\nbhaiyo aur behno z\nacche din aa gaye`
+        };
+
+        function loadExample() {
+            const key = document.getElementById('exampleSelect').value;
+            document.getElementById('codeEditor').value = samples[key] || samples.hello;
+        }
+
+        async function runScript() {
+            const code = document.getElementById('codeEditor').value;
+            const term = document.getElementById('outputTerminal');
+            const status = document.getElementById('statusIndicator');
+            
+            status.textContent = 'Executing...';
+            status.style.color = '#eab308';
+            term.textContent = '> Running code...\n';
+
+            try {
+                const res = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+                const data = await res.json();
+                if (data.out) {
+                    term.textContent = data.out;
+                    status.textContent = 'Success';
+                    status.style.color = '#22c55e';
+                } else if (data.error) {
+                    term.textContent = 'Error:\n' + data.error;
+                    status.textContent = 'Failed';
+                    status.style.color = '#ef4444';
+                }
+            } catch (err) {
+                term.textContent = 'Client/Server error:\n' + err.message;
+                status.textContent = 'Error';
+                status.style.color = '#ef4444';
+            }
+        }
+
+        // Initialize editor
+        loadExample();
+    </script>
+</body>
+</html>

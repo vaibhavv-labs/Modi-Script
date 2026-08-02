@@ -1,3 +1,5 @@
+import io
+import sys
 from .lexer import Lexer
 from .parser import Parser
 
@@ -22,3 +24,18 @@ class ModiScript:
     def execute(self, value, value_type="filename"):
         ast_module = self._compile_file(value, value_type)
         exec(ast_module)
+
+    def run_code(self, code_str):
+        """
+        Executes ModiScript source code directly and returns string output.
+        """
+        buffer = io.StringIO()
+        old_stdout = sys.stdout
+        sys.stdout = buffer
+        try:
+            ast_module = self._compile_file(code_str, value_type="string")
+            exec(ast_module, {})
+        finally:
+            sys.stdout = old_stdout
+        return buffer.getvalue()
+

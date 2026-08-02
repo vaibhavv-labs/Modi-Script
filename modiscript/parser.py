@@ -18,8 +18,10 @@ class Parser:
 
     def _debug_details(self, num):
         if isinstance(num, dict):
-            return {'lineno': num['line'], 'col_offset': num['offset']}
-        return {'lineno': self.lex[num]['line'], 'col_offset': self.lex[num]['offset']}
+            line, offset = num['line'], num['offset']
+        else:
+            line, offset = self.lex[num]['line'], self.lex[num]['offset']
+        return {'lineno': line, 'col_offset': offset, 'end_lineno': line, 'end_col_offset': offset + 1}
 
     def _load_var(self, num):
         return Name(id=self.lex[num]['value'], ctx=Load(), **self._debug_details(num))
@@ -56,7 +58,7 @@ class Parser:
             num, node = self._analyze(num)
             if node is not None:
                 code.append(node)
-        return Module(body=code, **self._debug_details(0))
+        return Module(body=code, type_ignores=[])
 
     def _analyze_assign(self, num):
         if num + 1 < self.length:
@@ -171,16 +173,16 @@ class Parser:
             return new_num, code
         if lexeme['lex'] == LEX['true']:
             k = 2 if (num + 1 < self.length and self.lex[num + 1]['lex'] == LEX['hai']) else 1
-            return num + k, NameConstant(value=True, **self._debug_details(num))
+            return num + k, Constant(value=True, **self._debug_details(num))
         if lexeme['lex'] == LEX['false']:
             k = 2 if (num + 1 < self.length and self.lex[num + 1]['lex'] == LEX['hai']) else 1
-            return num + k, NameConstant(value=False, **self._debug_details(num))
+            return num + k, Constant(value=False, **self._debug_details(num))
         if lexeme['lex'] == LEX['num']:
             k = 2 if (num + 1 < self.length and self.lex[num + 1]['lex'] == LEX['hai']) else 1
-            return num + k, Num(n=int(lexeme['value']), **self._debug_details(num))
+            return num + k, Constant(value=int(lexeme['value']), **self._debug_details(num))
         if lexeme['lex'] == LEX['str']:
             k = 2 if (num + 1 < self.length and self.lex[num + 1]['lex'] == LEX['hai']) else 1
-            return num + k, Str(s=lexeme['value'], **self._debug_details(num))
+            return num + k, Constant(value=lexeme['value'], **self._debug_details(num))
         if lexeme['lex'] == LEX['var']:
             if lexeme['value'] in self._variables:
                 k = 2 if (num + 1 < self.length and self.lex[num + 1]['lex'] == LEX['hai']) else 1
@@ -202,6 +204,8 @@ class Parser:
                 op = Div(**self._debug_details(num))
             elif lexeme['lex'] == LEX['%']:
                 op = Mod(**self._debug_details(num))
+            elif lexeme['lex'] == LEX['**']:
+                op = Pow(**self._debug_details(num))
             else:
                 return num, prev
             num += 1

@@ -63,17 +63,39 @@ class Lexer:
 
     def analyze(self):
         lexer = self._analyze_lexemes()
-        lex = next(lexer)
-        if not Lexer._is_var(lex, 'mitrooon'):
+        try:
+            lex = next(lexer)
+        except StopIteration:
+            raise ErrorHandler(STARTING_TROUBLE)
+        if not (Lexer._is_var(lex, 'mitrooon') or Lexer._is_var(lex, 'atmanirbhar')):
             raise ErrorHandler(STARTING_TROUBLE)
         lexemes = list(lexer)
-        end = 'acche din aa gaye'.split()
-        try:
-            while end:
-                if not Lexer._is_var(lexemes.pop(), end.pop()):
-                    raise ErrorHandler(CONGRESS_RULE)
-        except IndexError:
+        if not lexemes:
             raise ErrorHandler(CONGRESS_RULE)
+        
+        # Check end keywords: "acche din aa gaye" or "viksit bharat"
+        end1 = 'acche din aa gaye'.split()
+        end2 = 'viksit bharat'.split()
+        
+        # Helper to match end sequence
+        def check_end(seq):
+            if len(lexemes) < len(seq):
+                return False
+            for i in range(len(seq)):
+                target = lexemes[-(len(seq) - i)]
+                if not Lexer._is_var(target, seq[i]):
+                    return False
+            return True
+
+        if check_end(end1):
+            for _ in range(len(end1)):
+                lexemes.pop()
+        elif check_end(end2):
+            for _ in range(len(end2)):
+                lexemes.pop()
+        else:
+            raise ErrorHandler(CONGRESS_RULE)
+
         return lexemes
 
     def _analyze_lexemes(self):
@@ -160,6 +182,10 @@ class Lexer:
                         self._push(LEX['hai'], None, num, offset)
                     elif w == 'se':
                         pass
+                    elif w == 'masterstroke':
+                        self._push(LEX['**'], None, num, offset)
+                    elif w == 'guarantee':
+                        self._push(LEX['assert'], None, num, offset)
                     elif w == 'sach':
                         self._push(LEX['true'], None, num, offset)
                     elif w == 'jhoot':

@@ -1,8 +1,9 @@
 PROGRAM = "MODI"
+VERSION = "2.0.0"
 FNF = 404
 MISQUOTE = 500
-STARTING_TROUBLE = 'Go listen to Modi'
-CONGRESS_RULE = 'Acche din nahi aaye'
+STARTING_TROUBLE = 'Go listen to Modi (Script must start with "mitrooon" or "atmanirbhar")'
+CONGRESS_RULE = 'Acche din nahi aaye (Script must end with "acche din aa gaye" or "viksit bharat")'
 ERROR = "Oops. Are you sure you're right?"
 
 LEX = {
@@ -11,6 +12,7 @@ LEX = {
     '*': 2,
     '/': 3,
     '%': 4,
+    '**': 5,
     '==': 10,
     '<': 11,
     '>': 12,
@@ -32,6 +34,7 @@ LEX = {
     'print': 44,
     'input': 45,
     'hai': 50,
+    'assert': 60,
     'var': 100,
     'num': 101,
     'str': 102,
@@ -51,8 +54,12 @@ WORDS = {
 
 
 def usage():
-    print("Usage:", PROGRAM, "[options]", "filename")
-    print("-d, --debug\n\toutput lex and parse details to files.")
+    print(f"ModiScript v{VERSION} - Modi-themed Esoteric Programming Language Engine")
+    print("Usage:", PROGRAM, "[options]", "[filename.chai]")
+    print("  -d, --debug    Output lex and parse details to files")
+    print("  -v, --version  Show ModiScript version")
+    print("  -h, --help     Show this help message")
+    print("\nRunning without arguments launches the interactive ModiScript REPL.")
     quit()
 
 
@@ -62,4 +69,5 @@ class ErrorHandler(Exception):
         self.args = args
 
     def __str__(self):
-        return ('Error: %s\n:' % self.code) + str(self.args)
+        return ('Error: %s\n' % self.code) + (str(self.args) if self.args else '')
+
