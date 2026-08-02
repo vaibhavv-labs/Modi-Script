@@ -7,6 +7,11 @@
 
 ---
 
+### 🙏 Respect & Disclaimer
+> **Note:** This project is created purely for **educational, fun, and creative programming demonstration purposes**. It is **not** intended to mock, target, or disrespect Hon'ble Prime Minister Narendra Modi, who is held in high esteem as our beloved Prime Minister. No political comments, offensive remarks, or disrespectful contributions are allowed in this repository.
+
+---
+
 ## 🌟 Highlights & Rules
 - **Header:** Every script starts with `mitrooon` or `atmanirbhar`.
 - **Footer:** Every script ends with `acche din aa gaye` or `viksit bharat`.
